@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+
+{% block title %}编辑员工 - 银行厅堂营销业绩积分管理系统{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-pencil"></i> 编辑员工
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('employee.edit_employee', employee_id=employee.id) }}">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="employee_id" class="form-label">
+                                    <i class="bi bi-person-badge"></i> 员工ID
+                                </label>
+                                <input type="text" class="form-control" id="employee_id" name="employee_id" 
+                                       value="{{ employee.id }}" readonly>
+                                <small class="form-text text-muted">员工ID不可修改</small>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">
+                                    <i class="bi bi-person"></i> 姓名 <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="name" name="name" 
+                                       value="{{ employee.name }}" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="branch" class="form-label">
+                                    <i class="bi bi-building"></i> 所属网点 <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="branch" name="branch" required>
+                                    <option value="营业部" {% if employee.branch == '营业部' %}selected{% endif %}>营业部</option>
+                                    <option value="中山" {% if employee.branch == '中山' %}selected{% endif %}>中山</option>
+                                    <option value="元和" {% if employee.branch == '元和' %}selected{% endif %}>元和</option>
+                                    <option value="沙溪" {% if employee.branch == '沙溪' %}selected{% endif %}>沙溪</option>
+                                    <option value="梅源" {% if employee.branch == '梅源' %}selected{% endif %}>梅源</option>
+                                    <option value="石塘" {% if employee.branch == '石塘' %}selected{% endif %}>石塘</option>
+                                    <option value="城南" {% if employee.branch == '城南' %}selected{% endif %}>城南</option>
+                                    <option value="小徐" {% if employee.branch == '小徐' %}selected{% endif %}>小徐</option>
+                                    <option value="香坛" {% if employee.branch == '香坛' %}selected{% endif %}>香坛</option>
+                                    <option value="云坛" {% if employee.branch == '云坛' %}selected{% endif %}>云坛</option>
+                                    <option value="朱村" {% if employee.branch == '朱村' %}selected{% endif %}>朱村</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="position" class="form-label">
+                                    <i class="bi bi-briefcase"></i> 岗位 <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="position" name="position" required>
+                                    <option value="厅堂主管" {% if employee.position == '厅堂主管' %}selected{% endif %}>厅堂主管</option>
+                                    <option value="财富经理" {% if employee.position == '财富经理' %}selected{% endif %}>财富经理</option>
+                                    <option value="综合柜员" {% if employee.position == '综合柜员' %}selected{% endif %}>综合柜员</option>
+                                    <option value="大堂经理" {% if employee.position == '大堂经理' %}selected{% endif %}>大堂经理</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="password" class="form-label">
+                                    <i class="bi bi-key"></i> 新密码
+                                </label>
+                                <input type="password" class="form-control" id="password" name="password" 
+                                       placeholder="留空则不修改密码">
+                                <small class="form-text text-muted">如需修改密码，请输入新密码</small>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="confirm_password" class="form-label">
+                                    <i class="bi bi-key-fill"></i> 确认新密码
+                                </label>
+                                <input type="password" class="form-control" id="confirm_password" name="confirm_password" 
+                                       placeholder="再次输入新密码">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="role" class="form-label">
+                                    <i class="bi bi-person-badge"></i> 角色 <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="role" name="role" required>
+                                    <option value="employee" {% if employee.role == 'employee' %}selected{% endif %}>员工</option>
+                                    {% if session.employee_id != employee.id %}
+                                    <option value="admin" {% if employee.role == 'admin' %}selected{% endif %}>管理员</option>
+                                    {% endif %}
+                                </select>
+                                {% if session.employee_id == employee.id %}
+                                <small class="form-text text-muted">不能修改自己的角色</small>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-house"></i> 返回首页
+                        </a>
+                        <a href="{{ url_for('employee.employee_management') }}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> 取消
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> 保存修改
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-person-circle"></i> 员工信息
+            </div>
+            <div class="card-body">
+                <h5>{{ employee.name }}</h5>
+                <p class="text-muted">{{ employee.id }}</p>
+                
+                <table class="table table-sm">
+                    <tr>
+                        <td><strong>网点:</strong></td>
+                        <td>{{ employee.branch }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>岗位:</strong></td>
+                        <td>{{ employee.position }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>角色:</strong></td>
+                        <td>
+                            {% if employee.role == 'admin' %}
+                                <span class="badge bg-danger">管理员</span>
+                            {% else %}
+                                <span class="badge bg-primary">员工</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>创建时间:</strong></td>
+                        <td>{{ employee.created_at[:10] }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <i class="bi bi-info-circle"></i> 编辑说明
+            </div>
+            <div class="card-body">
+                <h6>可修改字段：</h6>
+                <ul class="small">
+                    <li>姓名：员工真实姓名</li>
+                    <li>网点：员工所属网点</li>
+                    <li>岗位：员工岗位</li>
+                    <li>密码：留空则不修改</li>
+                    <li>角色：员工或管理员</li>
+                </ul>
+                
+                <h6>不可修改：</h6>
+                <ul class="small">
+                    <li>员工ID：唯一标识，不可修改</li>
+                    <li>创建时间：系统自动记录</li>
+                </ul>
+                
+                <div class="alert alert-warning">
+                    <small>
+                        <strong>注意：</strong><br>
+                        修改角色会影响员工权限<br>
+                        修改密码后员工需使用新密码登录
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

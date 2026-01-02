@@ -1,0 +1,35 @@
+{
+  "system_name": "银行厅堂营销业绩积分管理系统",
+  "version": "1.0.0",
+  "points_config": {
+    "deposit": 3,
+    "low_cost_deposit": 5,
+    "wealth_management": 3,
+    "insurance": 5,
+    "precious_metal": 3,
+    "phone_call": 1,
+    "wechat": 1,
+    "micro_salon": 3,
+    "theme_activity": 20,
+    "third_party_card": 1,
+    "social_security_card": 5,
+    "ss_card_upgrade": 2,
+    "credit_card": 3
+  },
+  "created_at": "2026-01-01T00:00:00",
+  "total_employees": 43,
+  "branches": [
+    "中山",
+    "云坛",
+    "元和",
+    "合计",
+    "城南",
+    "小徐",
+    "朱村",
+    "梅源",
+    "沙溪",
+    "石塘",
+    "营业部",
+    "香坛"
+  ]
+}

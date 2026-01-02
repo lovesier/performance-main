@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block title %}任务目标管理 - 银行厅堂营销业绩积分管理系统{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="d-flex align-items-center">
+                <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary me-3">
+                    <i class="bi bi-house"></i> 返回首页
+                </a>
+                <h4><i class="bi bi-gear"></i> 任务目标管理</h4>
+            </div>
+            <div>
+                <a href="{{ url_for('admin_set_tasks') }}" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> 设置任务目标
+                </a>
+            </div>
+        </div>
+        
+        <!-- 统计卡片 -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">{{ summary|length }}</h5>
+                        <p class="card-text">已设置任务员工</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-info">
+                            {% set avg_rate = summary.values()|map(attribute='综合完成率')|list|sum / summary|length if summary else 0 %}
+                            {{ "%.1f"|format(avg_rate) }}%
+                        </h5>
+                        <p class="card-text">平均完成率</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">
+                            {% set high_count = summary.values()|selectattr('综合完成率', '>=', 100)|list|length %}
+                            {{ high_count }}
+                        </h5>
+                        <p class="card-text">已完成员工</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-warning">
+                            {% set low_count = summary.values()|selectattr('综合完成率', '<', 80)|list|length %}
+                            {{ low_count }}
+                        </h5>
+                        <p class="card-text">待提升员工</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 任务完成情况列表 -->
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-list-check"></i> 员工任务完成情况
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover" id="tasksTable">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>员工ID</th>
+                                <th>姓名</th>
+                                <th>网点</th>
+                                <th>岗位</th>
+                                <th>重点指标</th>
+                                <th>营销过程</th>
+                                <th>粘性指标</th>
+                                <th>综合完成率</th>
+                                <th>加权完成率</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for emp_id, emp_summary in summary.items() %}
+                            <tr>
+                                <td><strong>{{ emp_id }}</strong></td>
+                                <td>{{ emp_summary.name }}</td>
+                                <td>{{ emp_summary.branch }}</td>
+                                <td>{{ emp_summary.position }}</td>
+                                
+                                <!-- 重点指标完成率 -->
+                                <td>
+                                    {% set 重点指标 = ['存款', '低成本存款', '理财', '保险', '贵金属'] %}
+                                    {% set 重点指标列表 = emp_summary.indicators.items()|selectattr('0', 'in', 重点指标)|list %}
+                                    {% if 重点指标列表|length > 0 %}
+                                    {% set 重点完成率 = 重点指标列表|map(attribute='1.完成率')|list|sum / 重点指标列表|length %}
+                                    <span class="badge {% if 重点完成率 >= 100 %}bg-success{% elif 重点完成率 >= 80 %}bg-warning{% else %}bg-danger{% endif %}">
+                                        {{ "%.1f"|format(重点完成率) }}%
+                                    </span>
+                                    {% else %}
+                                    <span class="badge bg-secondary">-</span>
+                                    {% endif %}
+                                </td>
+                                
+                                <!-- 营销过程完成率 -->
+                                <td>
+                                    {% set 营销过程 = ['电访', '企业微信', '微沙龙', '主题活动'] %}
+                                    {% set 营销过程列表 = emp_summary.indicators.items()|selectattr('0', 'in', 营销过程)|list %}
+                                    {% if 营销过程列表|length > 0 %}
+                                    {% set 营销完成率 = 营销过程列表|map(attribute='1.完成率')|list|sum / 营销过程列表|length %}
+                                    <span class="badge {% if 营销完成率 >= 100 %}bg-success{% elif 营销完成率 >= 80 %}bg-warning{% else %}bg-danger{% endif %}">
+                                        {{ "%.1f"|format(营销完成率) }}%
+                                    </span>
+                                    {% else %}
+                                    <span class="badge bg-secondary">-</span>
+                                    {% endif %}
+                                </td>
+                                
+                                <!-- 粘性指标完成率 -->
+                                <td>
+                                    {% set 粘性指标 = ['三方绑卡', '社保卡', '社保卡二代换三代', '信用卡'] %}
+                                    {% set 粘性指标列表 = emp_summary.indicators.items()|selectattr('0', 'in', 粘性指标)|list %}
+                                    {% if 粘性指标列表|length > 0 %}
+                                    {% set 粘性完成率 = 粘性指标列表|map(attribute='1.完成率')|list|sum / 粘性指标列表|length %}
+                                    <span class="badge {% if 粘性完成率 >= 100 %}bg-success{% elif 粘性完成率 >= 80 %}bg-warning{% else %}bg-danger{% endif %}">
+                                        {{ "%.1f"|format(粘性完成率) }}%
+                                    </span>
+                                    {% else %}
+                                    <span class="badge bg-secondary">-</span>
+                                    {% endif %}
+                                </td>
+                                
+                                <!-- 综合完成率（简单平均） -->
+                                <td>
+                                    <span class="badge {% if emp_summary.综合完成率 >= 100 %}bg-success{% elif emp_summary.综合完成率 >= 80 %}bg-warning{% else %}bg-danger{% endif %}">
+                                        {{ "%.1f"|format(emp_summary.综合完成率) }}%
+                                    </span>
+                                </td>
+                                
+                                <!-- 加权完成率 -->
+                                <td>
+                                    <span class="badge {% if emp_summary.加权完成率 >= 100 %}bg-success{% elif emp_summary.加权完成率 >= 80 %}bg-warning{% else %}bg-danger{% endif %}">
+                                        {{ "%.1f"|format(emp_summary.加权完成率) }}%
+                                    </span>
+                                </td>
+                                
+                                <td>
+                                    <a href="{{ url_for('admin_employee_tasks', employee_id=emp_id) }}" 
+                                       class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i> 查看详情
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 说明 -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <i class="bi bi-info-circle"></i> 说明
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>任务完成率说明：</h6>
+                        <ul class="list-unstyled small">
+                            <li><span class="badge bg-success">100%+</span> 已完成或超额完成</li>
+                            <li><span class="badge bg-warning">80-99%</span> 接近完成</li>
+                            <li><span class="badge bg-danger"><80%</span> 需要努力</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>操作说明：</h6>
+                        <ul class="list-unstyled small">
+                            <li><i class="bi bi-eye"></i> 查看详情：查看员工详细任务</li>
+                            <li><i class="bi bi-plus-circle"></i> 设置任务：为员工设置任务目标</li>
+                            <li><i class="bi bi-house"></i> 返回首页：返回管理后台首页</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 添加DataTable脚本 -->
+{% block scripts %}
+<script>
+$(document).ready(function() {
+    $('#tasksTable').DataTable({
+        "language": {
+            "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/zh.json"
+        },
+        "order": [[8, "desc"]],  # 按综合完成率排序
+        "pageLength": 25
+    });
+});
+</script>
+{% endblock %}
+{% endblock %}

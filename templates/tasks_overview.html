@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+
+{% block title %}任务目标 - 银行厅堂营销业绩积分管理系统{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4><i class="bi bi-target"></i> 我的任务目标</h4>
+            <div>
+                <span class="badge bg-info">时间段：{{ '202601-202603' }}</span>
+            </div>
+        </div>
+        
+        {% if not tasks or not tasks.tasks %}
+        <div class="alert alert-warning">
+            <i class="bi bi-exclamation-triangle"></i> 暂无任务目标，请联系管理员设置
+        </div>
+        {% else %}
+        
+        <!-- 员工信息卡片 -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <i class="bi bi-person-circle"></i> 员工信息
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <strong>员工ID：</strong>{{ session.employee_id }}
+                    </div>
+                    <div class="col-md-3">
+                        <strong>姓名：</strong>{{ employee.name }}
+                    </div>
+                    <div class="col-md-3">
+                        <strong>网点：</strong>{{ employee.branch }}
+                    </div>
+                    <div class="col-md-3">
+                        <strong>岗位：</strong>{{ employee.position }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 任务目标列表 -->
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-list-check"></i> 任务目标详情
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>营销指标</th>
+                                <th>总任务</th>
+                                <th>已完成</th>
+                                <th>总完成率</th>
+                                <th>月目标</th>
+                                <th>月已完成</th>
+                                <th>月完成率</th>
+                                <th>周目标</th>
+                                <th>周已完成</th>
+                                <th>周完成率</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for indicator, task_info in tasks.tasks.items() %}
+                            <tr>
+                                <td>
+                                    <i class="bi bi-circle-fill text-primary"></i>
+                                    <strong>{{ indicator }}</strong>
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">
+                                        {{ "%.2f"|format(task_info.总任务) }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info">
+                                        {{ "%.2f"|format(task_info.已完成) }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {% if task_info.完成率 >= 100 %}
+                                    <span class="badge bg-success">
+                                    {% elif task_info.完成率 >= 80 %}
+                                    <span class="badge bg-warning">
+                                    {% else %}
+                                    <span class="badge bg-danger">
+                                    {% endif %}
+                                        {{ "%.2f"|format(task_info.完成率) }}%
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark">
+                                        {{ "%.2f"|format(task_info.月目标) }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info">
+                                        {{ "%.2f"|format(task_info.月已完成) }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {% if task_info.月完成率 >= 100 %}
+                                    <span class="badge bg-success">
+                                    {% elif task_info.月完成率 >= 80 %}
+                                    <span class="badge bg-warning">
+                                    {% else %}
+                                    <span class="badge bg-danger">
+                                    {% endif %}
+                                        {{ "%.2f"|format(task_info.月完成率) }}%
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark">
+                                        {{ "%.2f"|format(task_info.周目标) }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info">
+                                        {{ "%.2f"|format(task_info.周已完成) }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {% if task_info.周完成率 >= 100 %}
+                                    <span class="badge bg-success">
+                                    {% elif task_info.周完成率 >= 80 %}
+                                    <span class="badge bg-warning">
+                                    {% else %}
+                                    <span class="badge bg-danger">
+                                    {% endif %}
+                                        {{ "%.2f"|format(task_info.周完成率) }}%
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 统计卡片 -->
+        <div class="row mt-4">
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">
+                            {{ tasks.tasks|length }}
+                        </h5>
+                        <p class="card-text">任务指标数</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-info">
+                            {{ tasks.tasks|length }}
+                        </h5>
+                        <p class="card-text">进行中任务</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">
+                            0
+                        </h5>
+                        <p class="card-text">已完成任务</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-warning">
+                            {{ tasks.tasks|length }}
+                        </h5>
+                        <p class="card-text">待完成任务</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        {% endif %}
+        
+        <!-- 操作按钮 -->
+        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+            <a href="{{ url_for('submit_performance') }}" class="btn btn-primary">
+                <i class="bi bi-pencil-square"></i> 填报业绩
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                <i class="bi bi-house"></i> 返回首页
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

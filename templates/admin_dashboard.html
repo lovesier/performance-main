@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block title %}管理后台 - 银行厅堂营销业绩积分管理系统{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h4><i class="bi bi-gear"></i> 管理后台</h4>
+        <hr>
+        
+        <!-- 统计卡片 -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">{{ total_employees }}</h5>
+                        <p class="card-text">员工总数</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">{{ total_branches }}</h5>
+                        <p class="card-text">网点数量</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-warning">{{ total_records }}</h5>
+                        <p class="card-text">业绩记录</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-info">{{ today_points }}</h5>
+                        <p class="card-text">今日总积分</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 管理功能 -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-people"></i> 员工管理
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <a href="{{ url_for('employee.add_employee') }}" class="btn btn-outline-primary">
+                                <i class="bi bi-person-plus"></i> 添加员工
+                            </a>
+                            <a href="{{ url_for('employee.employee_management') }}" class="btn btn-outline-secondary">
+                                <i class="bi bi-person-lines-fill"></i> 员工列表
+                            </a>
+                        </div>
+                        <div class="mt-3 p-2 bg-light rounded">
+                            <small class="text-muted">
+                                <i class="bi bi-info-circle"></i> 
+                                点击上方按钮进行员工管理操作
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-target"></i> 任务目标管理
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <a href="{{ url_for('admin_tasks') }}" class="btn btn-outline-primary">
+                                <i class="bi bi-list-check"></i> 任务完成情况
+                            </a>
+                            <a href="{{ url_for('admin_set_tasks') }}" class="btn btn-outline-secondary">
+                                <i class="bi bi-plus-circle"></i> 设置任务目标
+                            </a>
+                        </div>
+                        <div class="mt-3 p-2 bg-light rounded">
+                            <small class="text-muted">
+                                <i class="bi bi-info-circle"></i> 
+                                管理员工任务目标，查看完成情况
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 数据概览 -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <i class="bi bi-bar-chart"></i> 数据概览
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6>系统信息</h6>
+                        <ul class="list-unstyled small">
+                            <li>系统版本：v1.0.0</li>
+                            <li>数据存储：JSON文件</li>
+                            <li>部署方式：本地服务器</li>
+                            <li>技术栈：Flask + Bootstrap</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>积分规则</h6>
+                        <ul class="list-unstyled small">
+                            <li>重点指标类：3-5分/万元</li>
+                            <li>营销过程类：1-20分/次</li>
+                            <li>粘性指标类：1-5分/户</li>
+                            <li>自动计算，实时更新</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>使用提示</h6>
+                        <ul class="list-unstyled small">
+                            <li>员工每日填报业绩</li>
+                            <li>系统自动计算积分</li>
+                            <li>实时排名展示</li>
+                            <li>数据透明可查</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 快捷操作 -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <i class="bi bi-lightning"></i> 快捷操作
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <a href="{{ url_for('ranking') }}" class="btn btn-primary w-100 mb-2">
+                            <i class="bi bi-trophy"></i> 查看排名
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="{{ url_for('logout') }}" class="btn btn-outline-danger w-100 mb-2">
+                            <i class="bi bi-box-arrow-right"></i> 退出登录
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

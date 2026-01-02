@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}员工仪表盘 - 银行厅堂营销业绩积分管理系统{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="sidebar">
+            <h6><i class="bi bi-list"></i> 功能菜单</h6>
+            <hr>
+            <nav class="nav flex-column">
+                <a class="nav-link active" href="{{ url_for('dashboard') }}">
+                    <i class="bi bi-speedometer2"></i> 仪表盘
+                </a>
+                <a class="nav-link" href="{{ url_for('submit_performance') }}">
+                    <i class="bi bi-pencil-square"></i> 业绩填报
+                </a>
+                <a class="nav-link" href="{{ url_for('personal') }}">
+                    <i class="bi bi-person"></i> 个人中心
+                </a>
+                <a class="nav-link" href="{{ url_for('ranking') }}">
+                    <i class="bi bi-trophy"></i> 积分排名
+                </a>
+            </nav>
+        </div>
+    </div>
+    
+    <div class="col-md-9">
+        <h4><i class="bi bi-speedometer2"></i> 员工仪表盘</h4>
+        <hr>
+        
+        <!-- 统计卡片 -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="stats-card text-center">
+                    <div class="stats-number">{{ today_performance.get('points', 0) if today_performance else 0 }}</div>
+                    <div class="stats-label">今日积分</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stats-card text-center">
+                    <div class="stats-number">{{ monthly_points }}</div>
+                    <div class="stats-label">本月累计</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stats-card text-center">
+                    <div class="stats-number">{{ rank|default('-', true) }}</div>
+                    <div class="stats-label">本月排名</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 今日业绩概览 -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <i class="bi bi-calendar-day"></i> 今日业绩概览
+            </div>
+            <div class="card-body">
+                {% if today_performance and today_performance.get('points', 0) > 0 %}
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h5 class="text-primary">{{ today_performance.get('deposit', 0) }}</h5>
+                            <small class="text-muted">存款（万元）</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h5 class="text-success">{{ today_performance.get('low_cost_deposit', 0) }}</h5>
+                            <small class="text-muted">低成本存款（万元）</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h5 class="text-warning">{{ today_performance.get('insurance', 0) }}</h5>
+                            <small class="text-muted">保险（万元）</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h5 class="text-info">{{ today_performance.get('phone_call', 0) }}</h5>
+                            <small class="text-muted">电访（户）</small>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h5 class="text-primary">{{ today_performance.get('wechat', 0) }}</h5>
+                            <small class="text-muted">企业微信（户）</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h5 class="text-success">{{ today_performance.get('micro_salon', 0) }}</h5>
+                            <small class="text-muted">微沙龙（场）</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h5 class="text-warning">{{ today_performance.get('social_security_card', 0) }}</h5>
+                            <small class="text-muted">社保卡（户）</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h5 class="text-info">{{ today_performance.get('credit_card', 0) }}</h5>
+                            <small class="text-muted">信用卡（户）</small>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="bi bi-calendar-x" style="font-size: 3rem; color: #ccc;"></i>
+                    <p class="text-muted mt-3">今日尚未填报业绩</p>
+                    <a href="{{ url_for('submit_performance') }}" class="btn btn-primary">
+                        <i class="bi bi-pencil-square"></i> 立即填报
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- 快速操作 -->
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-lightning"></i> 快速操作
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <a href="{{ url_for('submit_performance') }}" class="btn btn-primary btn-lg w-100 mb-2">
+                            <i class="bi bi-pencil-square"></i> 业绩填报
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="{{ url_for('ranking') }}" class="btn btn-warning btn-lg w-100 mb-2">
+                            <i class="bi bi-trophy"></i> 查看排名
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

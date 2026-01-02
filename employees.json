@@ -1,0 +1,380 @@
+[
+  {
+    "id": "EMP001",
+    "name": "郑思琦",
+    "branch": "营业部",
+    "position": "柜员",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP002",
+    "name": "叶文静",
+    "branch": "营业部",
+    "position": "柜员",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP003",
+    "name": "李岩英",
+    "branch": "营业部",
+    "position": "柜员",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP004",
+    "name": "蓝弋芸",
+    "branch": "营业部",
+    "position": "柜员",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP005",
+    "name": "李祉彦",
+    "branch": "营业部",
+    "position": "柜员",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP006",
+    "name": "阙楚嘉",
+    "branch": "营业部",
+    "position": "柜员",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP007",
+    "name": "余美玲",
+    "branch": "营业部",
+    "position": "柜员",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP009",
+    "name": "王伟清",
+    "branch": "中山",
+    "position": "柜员",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP010",
+    "name": "金磊",
+    "branch": "中山",
+    "position": "柜员",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP011",
+    "name": "钱心韵",
+    "branch": "中山",
+    "position": "柜员",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP012",
+    "name": "陈依婧",
+    "branch": "中山",
+    "position": "柜员",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP013",
+    "name": "周洪波",
+    "branch": "中山",
+    "position": "柜员",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP016",
+    "name": "刘佳佳",
+    "branch": "元和",
+    "position": "柜员",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP017",
+    "name": "李超仪",
+    "branch": "元和",
+    "position": "柜员",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP018",
+    "name": "王颖",
+    "branch": "元和",
+    "position": "柜员",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP019",
+    "name": "王佩雯",
+    "branch": "元和",
+    "position": "大堂经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP020",
+    "name": "程成",
+    "branch": "元和",
+    "position": "大堂经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP021",
+    "name": "周宇铨",
+    "branch": "元和",
+    "position": "大堂经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP022",
+    "name": "刘芷俊",
+    "branch": "元和",
+    "position": "大堂经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP024",
+    "name": "胡雅妮",
+    "branch": "沙溪",
+    "position": "大堂经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP025",
+    "name": "柳絮飞",
+    "branch": "沙溪",
+    "position": "大堂经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP026",
+    "name": "蓝吴梦瑶",
+    "branch": "沙溪",
+    "position": "大堂经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP027",
+    "name": "王林蓉",
+    "branch": "沙溪",
+    "position": "大堂经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP028",
+    "name": "叶阳康",
+    "branch": "沙溪",
+    "position": "大堂经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP029",
+    "name": "雷典典",
+    "branch": "沙溪",
+    "position": "大堂经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP031",
+    "name": "雷根松",
+    "branch": "梅源",
+    "position": "财富经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP032",
+    "name": "陈莎",
+    "branch": "梅源",
+    "position": "财富经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP034",
+    "name": "王小燕",
+    "branch": "石塘",
+    "position": "财富经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP035",
+    "name": "郑蓓蓓",
+    "branch": "石塘",
+    "position": "财富经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP037",
+    "name": "刘慧芳",
+    "branch": "城南",
+    "position": "财富经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP038",
+    "name": "蓝钊艺",
+    "branch": "城南",
+    "position": "财富经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP039",
+    "name": "陈可涛",
+    "branch": "城南",
+    "position": "财富经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP041",
+    "name": "余一安",
+    "branch": "小徐",
+    "position": "财富经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP042",
+    "name": "叶军",
+    "branch": "小徐",
+    "position": "财富经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP043",
+    "name": "蓝雅婷",
+    "branch": "小徐",
+    "position": "财富经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP045",
+    "name": "项海芬",
+    "branch": "香坛",
+    "position": "财富经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP046",
+    "name": "包艺敏",
+    "branch": "香坛",
+    "position": "财富经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP048",
+    "name": "叶光来",
+    "branch": "云坛",
+    "position": "财富经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP049",
+    "name": "张一沙",
+    "branch": "云坛",
+    "position": "财富经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP051",
+    "name": "刘涛",
+    "branch": "朱村",
+    "position": "财富经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP052",
+    "name": "何金燕",
+    "branch": "朱村",
+    "position": "财富经理",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  },
+  {
+    "id": "EMP055",
+    "name": "备注：存款统计口径：行外新资金",
+    "branch": "合计",
+    "position": "员工",
+    "password": "123456",
+    "role": "employee",
+    "created_at": "2026-01-01 00:00:00"
+  }
+]

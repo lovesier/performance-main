@@ -1,0 +1,389 @@
+{
+  "EMP001": {
+    "id": "EMP001",
+    "name": "郑思琦",
+    "branch": "营业部",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$fi7PH7e9vaKII8nl$05583afedb2a7d651096a255e9de837e3e6ecc2c46e6080c94a1a1951ad041675297cf9b0057b25cf3c29024653cb97ac8f960a6a90e6fe15841cc1ac2e72841",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP002": {
+    "id": "EMP002",
+    "name": "叶文静",
+    "branch": "营业部",
+    "position": "财富经理",
+    "password": "scrypt:32768:8:1$sfo3ZciClvxOfJAW$1544e76ed594e2d54f2c2601629be8c1cc783182502fff20a6049bae3959edd9b00e296909c40a4d20e7059482ab901655d98f602963da159776aa7d32012938",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP003": {
+    "id": "EMP003",
+    "name": "李岩英",
+    "branch": "营业部",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$PT5DEpK6utQPntnj$5a00a55437e5779373797f439021527332fffb742bf039f669e61eb6265a4f5a66e8f837b128fa4b70d32f151c0e2f30ad07152dd800def80a5e37b8f6ff4af9",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP004": {
+    "id": "EMP004",
+    "name": "蓝弋芸",
+    "branch": "营业部",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$IauZw1LyC3DAibmc$31b76730fd855f2181a0a4036facd814ecdfea027192626b090b00e4b1126681aecc8c1047cd2769373b1ed64cb39b277124a19591fcce5bbc2da4e5930536b4",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP005": {
+    "id": "EMP005",
+    "name": "李祉彦",
+    "branch": "营业部",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$0rOC4jfspn1qt8OV$e518e73b566d200341fa3b2790e375076ef05a7eb0e1a17137b78ea00fee65e77be13b7c7924dede13f4ab49e9e9087eefe383736f0b651dc716eca41e457306",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP006": {
+    "id": "EMP006",
+    "name": "阙楚嘉",
+    "branch": "营业部",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$e3pOhFq8i0Gu1dry$9c07338c293d30e5927ca970d1e097b928ebef418b4bce4a119424d7eafe52d193545cabab4eee4c8cd9c5ab805793f614f54a60ab72c95545744b5cc036b28c",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP007": {
+    "id": "EMP007",
+    "name": "余美玲",
+    "branch": "营业部",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$YQhbj9dSMu7F1jxj$efef2cb8a88d7009986e7d7a6ce619634ca495c30d4e1d5de6069431415699e477d3db77d4a04d610bef1164c55995e59492899692efe209f20179499de3a684",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP009": {
+    "id": "EMP009",
+    "name": "王伟清",
+    "branch": "中山",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$6W5JfmChcYl9UCTB$a4a74853adc0dd644d17bab0354d0dd0431b6f840e8bcee5d9d5db26758ac91517d0e31757386cc3b70a3082a1e02ab991bd15e9f762740bc86e9b116ae04811",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP010": {
+    "id": "EMP010",
+    "name": "金磊",
+    "branch": "中山",
+    "position": "财富经理",
+    "password": "scrypt:32768:8:1$CU3PiKLfyaDD3SSl$73517d95779136bf4d9ff835e4d004be2a3a778f153a787f1bcdce8697f69fa49be136fd1bdfb2831d1833b15acfa667f81399bca87bb889e8e56af05fb17406",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP011": {
+    "id": "EMP011",
+    "name": "钱心韵",
+    "branch": "中山",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$mAni2NLUqcD0ljst$2a16c13e351602f3b7f256d6e8b09ddd51e08eea4e43881a16d73856eb5e42bf4d36855ce88347e7f66d66def27941aba0f122f9f511f1a6c224fbaba08fdd29",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP012": {
+    "id": "EMP012",
+    "name": "陈依婧",
+    "branch": "中山",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$XTuAcFcslkfOQh5B$b2fcf495c4435d7dae7596d37784ab30d7c356faf39b760d56df3fcb0a9740a9996ad9f90297dd62e18ac79768463c31c24a9ee7783db2d466f4f1f403f86a96",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP013": {
+    "id": "EMP013",
+    "name": "周洪波",
+    "branch": "中山",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$p4JtqXIHBYxxrbie$5a86627c81dff02bec3c74f3ef42a2dc471d8908f98c5dba8fcbb29c1270de655a4e4e31115c8681403a3ddd76e292beebe3a6f1e244fe8b5300edad1f982177",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP016": {
+    "id": "EMP016",
+    "name": "刘佳佳",
+    "branch": "元和",
+    "position": "厅堂主管",
+    "password": "scrypt:32768:8:1$tGf3DV9WjGa8sNLP$9d9cfd85538b0467b1816492826076290e828fda2bfade3c69c57d47ce011ef789e1132b0cc13b1ff527a042231c041c18b11aada17701bf9480cbfe114360f1",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP017": {
+    "id": "EMP017",
+    "name": "李超仪",
+    "branch": "元和",
+    "position": "财富经理",
+    "password": "scrypt:32768:8:1$MhZc8tbEVTawiiJ1$37486a320b8a5d0e19b4912fc854ed1c9023d2c0e60e2801aac4aabf1009111e9866d479d80e758a36cb48589a033d2f29c44d9c4ecf13ccd262d72dd227e85b",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP018": {
+    "id": "EMP018",
+    "name": "王颖",
+    "branch": "元和",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$z14FsevOMxQE9peW$e802a0db57ce8b6c9009ab30fb5d52da56585b1890304f60e880c25493dfbe7cca4b71b9dbaaae9d2a4b03eff7034308c385c3bd9e8899c2e0e9d5e77bba06e5",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP019": {
+    "id": "EMP019",
+    "name": "王佩雯",
+    "branch": "元和",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$f6RUtkl9Bt3cylbZ$2a0474b90158e6dac33ed65bd942f4de6124ad5b8fa893134fdc2469213ff4e1c48fb08aa71398b66897f58496f0e8fadf133de643ac8321a8230c945ab2f0eb",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP020": {
+    "id": "EMP020",
+    "name": "程成",
+    "branch": "元和",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$ujLbAXcxiltl2SKp$7571ef045b4d5e7df67d09a593fdfd3fee645b964e3e1ed603b89da4a8da0530135d458823c6dced0c1fdc7e7ee4a2b601b64a4b065118b1cdb62bded8fbfa0c",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP021": {
+    "id": "EMP021",
+    "name": "周宇铨",
+    "branch": "元和",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$8MpVlH1OEaezZiCf$26d177560417054f650ed02b2dd6921e48b72b9b6e318775d1d54ca2ebc90cff359812f5dceb66403fb46e18cadb4af93afcd253c47dd74e97d06124ca88a5f7",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP022": {
+    "id": "EMP022",
+    "name": "刘芷俊",
+    "branch": "元和",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$9ewoFuayEC8aLDTh$8a8c124d1d432e606de2c752253b9918ca29ee54f5d8869fd5dca233ff5e337136b2700d5fae30aeb4d64b67f25a6545f963f589dca9181f7c9d279e823d5830",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP024": {
+    "id": "EMP024",
+    "name": "胡雅妮",
+    "branch": "沙溪",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$mIEAe8N6lXykxirn$c5a5531e361eabc57a27cd4a2898ab75f17f2668c6872648d9e7b7ad6782f0a6359327d81a524613acc15bc43ce2f9a40c728896df4aa59fb2ed1ead980ce975",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP025": {
+    "id": "EMP025",
+    "name": "柳絮飞",
+    "branch": "沙溪",
+    "position": "财富经理",
+    "password": "scrypt:32768:8:1$ymyrIP1MpHeFhLgW$a3c7ea1a1ef08c0d11d03be5c48d61e57de0c927ee9b8880ef7315d11492b2d841a24dbc35c53635f94395efe67e974d6beb843ed6d20862d6399a581bcf6d22",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP026": {
+    "id": "EMP026",
+    "name": "蓝吴梦瑶",
+    "branch": "沙溪",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$rbw9FHcrG2BTX2jw$43d94284855b032dd9cdebf9d31183377388c342fa301aa7d246c329182135ac0530e64f474e8ccfb1dd16875963a5e3981d160422d5d6dc3a12162745cf351f",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP027": {
+    "id": "EMP027",
+    "name": "王林蓉",
+    "branch": "沙溪",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$CLqBb5EXi6m4xzu7$1910c51a7f14dffa8ae75681926f872bfc3a5c4c130726f00da870a5767dcca97b4c216db1f2ea3975b62aa951430036f779274169c6b8ae6a4817caa0396df0",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP028": {
+    "id": "EMP028",
+    "name": "叶阳康",
+    "branch": "沙溪",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$eustVlpqz255sbIu$4cbb1fac4aa0b5f396e1c648a85826aaf0419f2f0570ff9230275f9e58a24a53b6763edd2554e69397131911e5012421f3b5712c4364167fcd1874e315ae5194",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP029": {
+    "id": "EMP029",
+    "name": "雷典典",
+    "branch": "沙溪",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$Af9i5Kzw2EcpDWMe$838412790f258982d645434412d7514f7152f4e437bd5ceb4d0d003b8a5a7720b4c7e7acd8bf005f3fdc8c88707048d4bf81ce6890e28693ec87ebca3cfc6978",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP031": {
+    "id": "EMP031",
+    "name": "雷根松",
+    "branch": "梅源",
+    "position": "大堂经理",
+    "password": "scrypt:32768:8:1$HPW2TV3WaYpFTwG1$6318236e6f0e22c84a84d3c1f8e3120155d2600fa0db4c4e4bc240682de306b3d8053041c152af24beff2d0f7dab16796afc9596262b752db11fbd9a050d5a1e",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP032": {
+    "id": "EMP032",
+    "name": "陈莎",
+    "branch": "梅源",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$td72VzILgPdCIlBe$6f662201246c728fb9ec0e49003781dcc5d9411c387e274d9dea998aad4d8ed93f9276b685ff43abadd105fba9a09e534ebbe224e71c304b7e4e341f186f0c2e",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP034": {
+    "id": "EMP034",
+    "name": "王小燕",
+    "branch": "石塘",
+    "position": "大堂经理",
+    "password": "scrypt:32768:8:1$pkOjTd4mNOQviGEg$3d1dd291191c9d67ae81ebb91c95f07c2c62c34b1513d3abbf2350455d568685755040d9d607a422be5d8b721e24c10ce61f785721f0dde1c474d7d4cee205a6",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP035": {
+    "id": "EMP035",
+    "name": "郑蓓蓓",
+    "branch": "石塘",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$f2vivC067yu158XB$807ecdebe6ae4caf15aeceb6f74c27833cfc33307e20dc13315b8c3ac09563f226d188a2f8e59f797d14c3e9614e9f03bb9f63509ee3a90864b20f598a4a989f",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP037": {
+    "id": "EMP037",
+    "name": "刘慧芳",
+    "branch": "城南",
+    "position": "财富经理",
+    "password": "scrypt:32768:8:1$rjIPVhEOScSCw90t$c1ed700f47f39878812e802d4d06041a59a31859d326aaa6448c751fbffb4ad322be39a4993baade89d6004362b06478af7e917ae92165c98c400996819e3fb2",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP038": {
+    "id": "EMP038",
+    "name": "蓝钊艺",
+    "branch": "城南",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$4cpzmBt152GZko5s$2717e4a526d6d87c06114a282607f8728d8afb259011485e581b868f569578e281bbf18228d78361bcb15f21d67441a63cbf9992135d705e22200511edf4409a",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP039": {
+    "id": "EMP039",
+    "name": "陈可涛",
+    "branch": "城南",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$DVqrYSriw1DuDgKw$eb3d3fe6d90bd9443dfaacc30be639e38c5c054e3dd4eab6f81eea08fa079e7d63c0d1fa925c63805daa098927613412decf17a8261c52ec7ddb22e16772a26a",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP041": {
+    "id": "EMP041",
+    "name": "余一安",
+    "branch": "小徐",
+    "position": "财富经理",
+    "password": "scrypt:32768:8:1$WzadvfMKkHYqgffA$81acdd4081cc244ef50d8619e876bbeeeda05730228ad8207b525f0bc53de6407e11b689797c3c0dfd5fac28cf37ee4b4e04f311dabe2e31bc831891402f6353",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP042": {
+    "id": "EMP042",
+    "name": "叶军",
+    "branch": "小徐",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$EpuF8xrs19hN0KTR$ab982071a048573260bca2c2c03d87cd73ed7a00bff2dcecdd4843036ce0439e3517f4ec2deaf36a5b00adaae7519b514156c6d8b287d673c8e4413822505c09",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP043": {
+    "id": "EMP043",
+    "name": "蓝雅婷",
+    "branch": "小徐",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$DlK7wB6bHd6aDrpU$7c925ef6be43ea0b71ab6d27e83488c8adb262b39814341f6b7f2bd3989424ede9a47ce5684e8747287c65252f2b49944dc0eefb02fd98ebebfd8992ab746847",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP045": {
+    "id": "EMP045",
+    "name": "项海芬",
+    "branch": "香坛",
+    "position": "财富经理",
+    "password": "scrypt:32768:8:1$VC4TvsjHA8v2jkRi$b1de2f66ee41d3f1529f8cb2a13aa86ee1c56fc2258b9c42972cfb215586ec7e302c8e344938b1cec7e132d52b03f93d6b6fb1b19d7e5c6c6786c46bffbca655",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP046": {
+    "id": "EMP046",
+    "name": "包艺敏",
+    "branch": "香坛",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$MaIoJEUB3CEdJQEs$925c259fa591424ff03fd0c314938d4d4c0ba2e67d871a42aa781c6b25289d2f12416ec5ebb98875b4dbfc1f02a6c32c7b3d38ea98eb63a3d087a221d03569ec",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP048": {
+    "id": "EMP048",
+    "name": "叶光来",
+    "branch": "云坛",
+    "position": "大堂经理",
+    "password": "scrypt:32768:8:1$Oa7pavWA7Y5VXvDv$4390bfb104c5ee2e0db62f158aae53777bc6a766f9fa15d022f9d6a82ba4f6acc98f5202a5efce2a22f3203a78a3d9e44fa6805426e7dde96aa2f9af488924a8",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP049": {
+    "id": "EMP049",
+    "name": "张一沙",
+    "branch": "云坛",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$8cH2q80pBaTAmQGh$bfa54ee04f81bb851326f99318ad88e3bb1a18bc97b1b910ed4c64496cb85a2cbd457866d709880fdffcb007a90737e49d954d699e59c88733326e40a1ce8a47",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP051": {
+    "id": "EMP051",
+    "name": "刘涛",
+    "branch": "朱村",
+    "position": "大堂经理",
+    "password": "scrypt:32768:8:1$BFmTvG9MaqOFMLjG$2b883d2ef72ffad22f021051eb42fc26740b44eb3cadfab68c26025208009cb35c003f7a779ec9b757f451a4faf8bb89a47238e0001e5c5c480e3e78b3b9fc3f",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP052": {
+    "id": "EMP052",
+    "name": "何金燕",
+    "branch": "朱村",
+    "position": "综合柜员",
+    "password": "scrypt:32768:8:1$3pNZZtYOt7yKOLjL$e440f6215a0315b66c85fdc3fca95d9c9719e012cccb2362a0cc4460cba65a75e084aeb86bbe3212b6672719a7d56a0aedf76e1ddbea4f6a94ddd1a6f8955392",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP055": {
+    "id": "EMP055",
+    "name": "备注：存款统计口径：行外新资金",
+    "branch": "合计",
+    "position": "员工",
+    "password": "scrypt:32768:8:1$6c2mOLmN3XGWVKU5$bb9f0674933e7bd38785a5dbd23c6016b7fa0e2c7bfe7f4e50986d3ac99d0551d7e8d3544dfc0f7a3c0fb1b567e7d896a300bca12459d878f5919c21695958f5",
+    "role": "employee",
+    "created_at": "2026-01-01T00:00:00"
+  },
+  "EMP000": {
+    "id": "EMP000",
+    "name": "管理员",
+    "branch": "支行",
+    "position": "管理员",
+    "password": "scrypt:32768:8:1$ZaYQ2Tbw1TPCsgEt$1b9915af2098c99738c57a2fa6a20431098b5515b8d709eb7c9007d8db3bdadec2e667742cc04935dcd0c40d45183b5032246e6c772ac7e545a49189ea5312b9",
+    "role": "admin",
+    "created_at": "2026-01-01T00:00:00"
+  }
+}

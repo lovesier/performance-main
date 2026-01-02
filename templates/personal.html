@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}个人中心 - 银行厅堂营销业绩积分管理系统{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="sidebar">
+            <h6><i class="bi bi-list"></i> 功能菜单</h6>
+            <hr>
+            <nav class="nav flex-column">
+                <a class="nav-link" href="{{ url_for('dashboard') }}">
+                    <i class="bi bi-speedometer2"></i> 仪表盘
+                </a>
+                <a class="nav-link" href="{{ url_for('submit_performance') }}">
+                    <i class="bi bi-pencil-square"></i> 业绩填报
+                </a>
+                <a class="nav-link active" href="{{ url_for('personal') }}">
+                    <i class="bi bi-person"></i> 个人中心
+                </a>
+                <a class="nav-link" href="{{ url_for('ranking') }}">
+                    <i class="bi bi-trophy"></i> 积分排名
+                </a>
+            </nav>
+        </div>
+    </div>
+    
+    <div class="col-md-9">
+        <h4><i class="bi bi-person"></i> 个人业绩查询</h4>
+        <hr>
+        
+        <!-- 月度统计 -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">{{ monthly_total.deposit|default(0)|round(1) }}</h5>
+                        <p class="card-text small text-muted">本月存款（万元）</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">{{ monthly_total.low_cost_deposit|default(0)|round(1) }}</h5>
+                        <p class="card-text small text-muted">低成本存款（万元）</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-warning">{{ monthly_total.insurance|default(0)|round(1) }}</h5>
+                        <p class="card-text small text-muted">保险（万元）</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title text-info">{{ monthly_points }}</h5>
+                        <p class="card-text small text-muted">本月总积分</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 详细业绩记录 -->
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-calendar-range"></i> 近30天业绩记录
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover">
+                        <thead>
+                            <tr>
+                                <th>日期</th>
+                                <th>存款</th>
+                                <th>低成本</th>
+                                <th>理财</th>
+                                <th>保险</th>
+                                <th>电访</th>
+                                <th>微信</th>
+                                <th>社保</th>
+                                <th>信用卡</th>
+                                <th>积分</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for record in history_data %}
+                            <tr>
+                                <td>{{ record.date[:4] }}-{{ record.date[4:6] }}-{{ record.date[6:] }}</td>
+                                <td>{{ record.data.deposit|default(0)|round(1) }}</td>
+                                <td>{{ record.data.low_cost_deposit|default(0)|round(1) }}</td>
+                                <td>{{ record.data.wealth_management|default(0)|round(1) }}</td>
+                                <td>{{ record.data.insurance|default(0)|round(1) }}</td>
+                                <td>{{ record.data.phone_call|default(0) }}</td>
+                                <td>{{ record.data.wechat|default(0) }}</td>
+                                <td>{{ record.data.social_security_card|default(0) }}</td>
+                                <td>{{ record.data.credit_card|default(0) }}</td>
+                                <td>
+                                    {% if record.data and record.data.get('points', 0) > 0 %}
+                                        <span class="badge bg-primary">{{ record.data.get('points', 0) }}</span>
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 月度累计详情 -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <i class="bi bi-bar-chart"></i> 本月累计详情
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <h6 class="text-primary">重点指标类</h6>
+                        <ul class="list-unstyled small">
+                            <li>存款：{{ monthly_total.deposit|default(0)|round(1) }} 万元</li>
+                            <li>低成本存款：{{ monthly_total.low_cost_deposit|default(0)|round(1) }} 万元</li>
+                            <li>理财：{{ monthly_total.wealth_management|default(0)|round(1) }} 万元</li>
+                            <li>保险：{{ monthly_total.insurance|default(0)|round(1) }} 万元</li>
+                            <li>贵金属：{{ monthly_total.precious_metal|default(0)|round(1) }} 万元</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3">
+                        <h6 class="text-success">营销过程类</h6>
+                        <ul class="list-unstyled small">
+                            <li>电访：{{ monthly_total.phone_call|default(0) }} 户</li>
+                            <li>企业微信：{{ monthly_total.wechat|default(0) }} 户</li>
+                            <li>微沙龙：{{ monthly_total.micro_salon|default(0) }} 场</li>
+                            <li>主题活动：{{ monthly_total.theme_activity|default(0) }} 场</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3">
+                        <h6 class="text-warning">粘性指标类</h6>
+                        <ul class="list-unstyled small">
+                            <li>三方绑卡：{{ monthly_total.third_party_card|default(0) }} 户</li>
+                            <li>社保卡：{{ monthly_total.social_security_card|default(0) }} 户</li>
+                            <li>社保卡升级：{{ monthly_total.ss_card_upgrade|default(0) }} 户</li>
+                            <li>信用卡：{{ monthly_total.credit_card|default(0) }} 户</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h3 class="text-primary">{{ monthly_points }}</h3>
+                            <p class="text-muted">本月总积分</p>
+                            <div class="progress mb-2">
+                                <div class="progress-bar bg-primary" style="width: 100%"></div>
+                            </div>
+                            <small class="text-muted">继续努力！</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

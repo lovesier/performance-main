@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}新增员工 - 银行厅堂营销业绩积分管理系统{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-person-plus"></i> 新增员工
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('employee.add_employee') }}">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="employee_id" class="form-label">
+                                    <i class="bi bi-person-badge"></i> 员工ID <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="employee_id" name="employee_id" 
+                                       placeholder="例如：EMP005" required>
+                                <small class="form-text text-muted">员工ID必须唯一，建议使用EMP+数字格式</small>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">
+                                    <i class="bi bi-person"></i> 姓名 <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="name" name="name" 
+                                       placeholder="请输入员工姓名" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="branch" class="form-label">
+                                    <i class="bi bi-building"></i> 所属网点 <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="branch" name="branch" required>
+                                    <option value="">请选择网点</option>
+                                    <option value="营业部">营业部</option>
+                                    <option value="中山">中山</option>
+                                    <option value="元和">元和</option>
+                                    <option value="沙溪">沙溪</option>
+                                    <option value="梅源">梅源</option>
+                                    <option value="石塘">石塘</option>
+                                    <option value="城南">城南</option>
+                                    <option value="小徐">小徐</option>
+                                    <option value="香坛">香坛</option>
+                                    <option value="云坛">云坛</option>
+                                    <option value="朱村">朱村</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="position" class="form-label">
+                                    <i class="bi bi-briefcase"></i> 岗位 <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="position" name="position" required>
+                                    <option value="">请选择岗位</option>
+                                    <option value="厅堂主管">厅堂主管</option>
+                                    <option value="财富经理">财富经理</option>
+                                    <option value="综合柜员">综合柜员</option>
+                                    <option value="大堂经理">大堂经理</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="password" class="form-label">
+                                    <i class="bi bi-key"></i> 初始密码 <span class="text-danger">*</span>
+                                </label>
+                                <input type="password" class="form-control" id="password" name="password" 
+                                       placeholder="请输入初始密码" required>
+                                <small class="form-text text-muted">建议使用6位以上数字+字母组合</small>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="confirm_password" class="form-label">
+                                    <i class="bi bi-key-fill"></i> 确认密码 <span class="text-danger">*</span>
+                                </label>
+                                <input type="password" class="form-control" id="confirm_password" name="confirm_password" 
+                                       placeholder="请再次输入密码" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="role" class="form-label">
+                                    <i class="bi bi-person-badge"></i> 角色 <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="role" name="role" required>
+                                    <option value="employee">员工</option>
+                                    <option value="admin">管理员</option>
+                                </select>
+                                <small class="form-text text-muted">管理员拥有系统管理权限</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-house"></i> 返回首页
+                        </a>
+                        <a href="{{ url_for('employee.employee_management') }}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> 取消
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> 保存
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-info-circle"></i> 填写说明
+            </div>
+            <div class="card-body">
+                <h6>必填字段：</h6>
+                <ul class="small">
+                    <li>员工ID：唯一标识，建议使用EMP+数字</li>
+                    <li>姓名：员工真实姓名</li>
+                    <li>网点：员工所属网点</li>
+                    <li>岗位：员工岗位</li>
+                    <li>密码：初始登录密码</li>
+                    <li>角色：员工或管理员</li>
+                </ul>
+                
+                <h6>密码规则：</h6>
+                <ul class="small">
+                    <li>至少6位字符</li>
+                    <li>建议包含数字和字母</li>
+                    <li>员工首次登录后可自行修改</li>
+                </ul>
+                
+                <h6>角色说明：</h6>
+                <ul class="small">
+                    <li><strong>员工</strong>：可以填报业绩、查看个人数据</li>
+                    <li><strong>管理员</strong>：可以管理员工、查看全行数据</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

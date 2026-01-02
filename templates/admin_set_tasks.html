@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}设置任务目标 - 银行厅堂营销业绩积分管理系统{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="d-flex align-items-center">
+                <a href="{{ url_for('admin_tasks') }}" class="btn btn-outline-secondary me-3">
+                    <i class="bi bi-arrow-left"></i> 返回列表
+                </a>
+                <h4><i class="bi bi-gear"></i> 设置任务目标</h4>
+            </div>
+        </div>
+        
+        <!-- 设置任务表单 -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <i class="bi bi-plus-circle"></i> 为员工设置任务目标
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('admin_set_tasks') }}">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="employee_id" class="form-label">选择员工</label>
+                            <select class="form-select" id="employee_id" name="employee_id" required>
+                                <option value="">请选择员工</option>
+                                {% for emp_id, emp in employees.items() %}
+                                {% if emp.role == 'employee' and '备注' not in emp.name %}
+                                <option value="{{ emp_id }}" 
+                                        {% if request.args.get('employee_id') == emp_id %}selected{% endif %}>
+                                    {{ emp_id }} - {{ emp.name }} ({{ emp.branch }} - {{ emp.position }})
+                                </option>
+                                {% endif %}
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="indicator" class="form-label">营销指标</label>
+                            <select class="form-select" id="indicator" name="indicator" required>
+                                <option value="">请选择指标</option>
+                                <option value="存款">存款（万元）</option>
+                                <option value="低成本存款">低成本存款（万元）</option>
+                                <option value="理财">理财（万元）</option>
+                                <option value="保险">保险（万元）</option>
+                                <option value="贵金属">贵金属（万元）</option>
+                                <option value="电访">电访（户）</option>
+                                <option value="企业微信">企业微信（户）</option>
+                                <option value="微沙龙">微沙龙（场）</option>
+                                <option value="主题活动">主题活动（场）</option>
+                                <option value="三方绑卡">三方绑卡（户）</option>
+                                <option value="社保卡">社保卡（户）</option>
+                                <option value="社保卡二代换三代">社保卡二代换三代（户）</option>
+                                <option value="信用卡">信用卡（户）</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="total_task" class="form-label">总任务</label>
+                            <input type="number" class="form-control" id="total_task" name="total_task" 
+                                   step="0.01" min="0" placeholder="输入任务数值" required>
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="bi bi-check-circle"></i> 设置
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- 任务模板参考 -->
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-card-list"></i> 任务目标参考模板
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <h6><i class="bi bi-person-badge"></i> 厅堂主管</h6>
+                        <table class="table table-sm">
+                            <tr><td>存款</td><td>120万元</td></tr>
+                            <tr><td>理财</td><td>40万元</td></tr>
+                            <tr><td>保险</td><td>30万元</td></tr>
+                            <tr><td>电访</td><td>120户</td></tr>
+                        </table>
+                    </div>
+                    <div class="col-md-3">
+                        <h6><i class="bi bi-coin"></i> 财富经理</h6>
+                        <table class="table table-sm">
+                            <tr><td>存款</td><td>100万元</td></tr>
+                            <tr><td>理财</td><td>50万元</td></tr>
+                            <tr><td>保险</td><td>40万元</td></tr>
+                            <tr><td>电访</td><td>100户</td></tr>
+                        </table>
+                    </div>
+                    <div class="col-md-3">
+                        <h6><i class="bi bi-people"></i> 综合柜员</h6>
+                        <table class="table table-sm">
+                            <tr><td>存款</td><td>80万元</td></tr>
+                            <tr><td>理财</td><td>20万元</td></tr>
+                            <tr><td>保险</td><td>15万元</td></tr>
+                            <tr><td>电访</td><td>80户</td></tr>
+                        </table>
+                    </div>
+                    <div class="col-md-3">
+                        <h6><i class="bi bi-door-open"></i> 大堂经理</h6>
+                        <table class="table table-sm">
+                            <tr><td>存款</td><td>90万元</td></tr>
+                            <tr><td>理财</td><td>25万元</td></tr>
+                            <tr><td>保险</td><td>18万元</td></tr>
+                            <tr><td>电访</td><td>90户</td></tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="alert alert-info mt-3">
+                    <i class="bi bi-info-circle"></i>
+                    <strong>说明：</strong>以上模板仅供参考，实际任务目标可根据员工能力、网点情况等因素调整。
+                    主题活动、微沙龙等过程类指标可根据实际情况设置。
+                </div>
+            </div>
+        </div>
+        
+        <!-- 操作按钮 -->
+        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+            <a href="{{ url_for('admin_tasks') }}" class="btn btn-outline-secondary">
+                <i class="bi bi-list"></i> 返回列表
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

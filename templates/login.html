@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}登录 - 银行厅堂营销业绩积分管理系统{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header text-center">
+                <h4><i class="bi bi-lock"></i> 员工登录</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="employee_id" class="form-label">
+                            <i class="bi bi-person-badge"></i> 员工ID
+                        </label>
+                        <input type="text" class="form-control" id="employee_id" name="employee_id" 
+                               placeholder="请输入员工ID（如：EMP001）" required autofocus>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="password" class="form-label">
+                            <i class="bi bi-key"></i> 密码
+                        </label>
+                        <input type="password" class="form-control" id="password" name="password" 
+                               placeholder="请输入密码" required>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-box-arrow-in-right"></i> 登录
+                        </button>
+                    </div>
+                </form>
+                
+                <hr class="my-4">
+                
+                <div class="text-center">
+                    <p class="text-muted mb-2">测试账号：</p>
+                    <small class="text-muted">
+                        员工：EMP001 / emp001（员工ID小写）<br>
+                        管理员：EMP000 / admin123
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-body">
+                <h6><i class="bi bi-info-circle"></i> 系统说明</h6>
+                <p class="small text-muted mb-0">
+                    本系统用于管理银行厅堂营销项目的业绩积分，支持员工每日业绩填报、
+                    自动积分计算、实时排名展示等功能。
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

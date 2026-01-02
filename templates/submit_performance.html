@@ -1,0 +1,294 @@
+{% extends "base.html" %}
+
+{% block title %}业绩填报 - 银行厅堂营销业绩积分管理系统{% endblock %}
+
+{% block head %}
+<script>
+function calculatePoints() {
+    // 获取表单数据
+    const deposit = parseFloat(document.getElementById('deposit').value) || 0;
+    const lowCostDeposit = parseFloat(document.getElementById('low_cost_deposit').value) || 0;
+    const wealth = parseFloat(document.getElementById('wealth_management').value) || 0;
+    const insurance = parseFloat(document.getElementById('insurance').value) || 0;
+    const preciousMetal = parseFloat(document.getElementById('precious_metal').value) || 0;
+    const phoneCall = parseInt(document.getElementById('phone_call').value) || 0;
+    const wechat = parseInt(document.getElementById('wechat').value) || 0;
+    const microSalon = parseInt(document.getElementById('micro_salon').value) || 0;
+    const themeActivity = parseInt(document.getElementById('theme_activity').value) || 0;
+    const thirdPartyCard = parseInt(document.getElementById('third_party_card').value) || 0;
+    const socialSecurityCard = parseInt(document.getElementById('social_security_card').value) || 0;
+    const ssCardUpgrade = parseInt(document.getElementById('ss_card_upgrade').value) || 0;
+    const creditCard = parseInt(document.getElementById('credit_card').value) || 0;
+    
+    // 计算积分
+    let points = 0;
+    points += deposit * 3;
+    points += lowCostDeposit * 5;
+    points += wealth * 3;
+    points += insurance * 5;
+    points += preciousMetal * 3;
+    points += phoneCall * 1;
+    points += wechat * 1;
+    points += microSalon * 3;
+    points += themeActivity * 20;
+    points += thirdPartyCard * 1;
+    points += socialSecurityCard * 5;
+    points += ssCardUpgrade * 2;
+    points += creditCard * 3;
+    
+    // 显示积分
+    document.getElementById('calculated_points').textContent = Math.round(points);
+}
+
+// 页面加载完成后绑定事件
+document.addEventListener('DOMContentLoaded', function() {
+    const inputs = document.querySelectorAll('input[type="number"]');
+    inputs.forEach(input => {
+        input.addEventListener('input', calculatePoints);
+    });
+    
+    // 初始计算
+    calculatePoints();
+});
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="sidebar">
+            <h6><i class="bi bi-list"></i> 功能菜单</h6>
+            <hr>
+            <nav class="nav flex-column">
+                <a class="nav-link" href="{{ url_for('dashboard') }}">
+                    <i class="bi bi-speedometer2"></i> 仪表盘
+                </a>
+                <a class="nav-link active" href="{{ url_for('submit_performance') }}">
+                    <i class="bi bi-pencil-square"></i> 业绩填报
+                </a>
+                <a class="nav-link" href="{{ url_for('tasks_overview') }}">
+                    <i class="bi bi-target"></i> 我的任务
+                </a>
+                <a class="nav-link" href="{{ url_for('personal') }}">
+                    <i class="bi bi-person"></i> 个人中心
+                </a>
+                <a class="nav-link" href="{{ url_for('ranking') }}">
+                    <i class="bi bi-trophy"></i> 积分排名
+                </a>
+            </nav>
+        </div>
+    </div>
+    
+    <div class="col-md-9">
+        <h4><i class="bi bi-pencil-square"></i> 每日业绩填报</h4>
+        <hr>
+        
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-calendar-plus"></i> 填写今日业绩
+                        <span class="float-end">
+                            <i class="bi bi-calendar"></i> <span id="current-date"></span>
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST" id="performanceForm">
+                            <div class="row">
+                                <!-- 重点指标类 -->
+                                <div class="col-md-6">
+                                    <h6 class="text-primary mb-3">
+                                        <i class="bi bi-star"></i> 重点指标类
+                                    </h6>
+                                    
+                                    <div class="mb-3">
+                                        <label for="deposit" class="form-label">
+                                            存款（万元）<span class="text-muted">3分/万元</span>
+                                        </label>
+                                        <input type="number" class="form-control performance-input" 
+                                               id="deposit" name="deposit" step="0.1" min="0" value="0">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="low_cost_deposit" class="form-label">
+                                            低成本存款（万元）<span class="text-muted">5分/万元</span>
+                                        </label>
+                                        <input type="number" class="form-control performance-input" 
+                                               id="low_cost_deposit" name="low_cost_deposit" step="0.1" min="0" value="0">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="wealth_management" class="form-label">
+                                            理财（万元）<span class="text-muted">3分/万元</span>
+                                        </label>
+                                        <input type="number" class="form-control performance-input" 
+                                               id="wealth_management" name="wealth_management" step="0.1" min="0" value="0">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="insurance" class="form-label">
+                                            保险（万元）<span class="text-muted">5分/万元</span>
+                                        </label>
+                                        <input type="number" class="form-control performance-input" 
+                                               id="insurance" name="insurance" step="0.1" min="0" value="0">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="precious_metal" class="form-label">
+                                            贵金属（万元）<span class="text-muted">3分/万元</span>
+                                        </label>
+                                        <input type="number" class="form-control performance-input" 
+                                               id="precious_metal" name="precious_metal" step="0.1" min="0" value="0">
+                                    </div>
+                                </div>
+                                
+                                <!-- 营销过程类 -->
+                                <div class="col-md-6">
+                                    <h6 class="text-success mb-3">
+                                        <i class="bi bi-activity"></i> 营销过程类
+                                    </h6>
+                                    
+                                    <div class="mb-3">
+                                        <label for="phone_call" class="form-label">
+                                            电访（户）<span class="text-muted">1分/户</span>
+                                        </label>
+                                        <input type="number" class="form-control performance-input" 
+                                               id="phone_call" name="phone_call" min="0" value="0">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="wechat" class="form-label">
+                                            企业微信（户）<span class="text-muted">1分/户</span>
+                                        </label>
+                                        <input type="number" class="form-control performance-input" 
+                                               id="wechat" name="wechat" min="0" value="0">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="micro_salon" class="form-label">
+                                            微沙龙（场）<span class="text-muted">3分/场</span>
+                                        </label>
+                                        <input type="number" class="form-control performance-input" 
+                                               id="micro_salon" name="micro_salon" min="0" value="0">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="theme_activity" class="form-label">
+                                            主题活动（场）<span class="text-muted">20分/场</span>
+                                        </label>
+                                        <input type="number" class="form-control performance-input" 
+                                               id="theme_activity" name="theme_activity" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 粘性指标类 -->
+                            <h6 class="text-warning mb-3">
+                                <i class="bi bi-people"></i> 粘性指标类
+                            </h6>
+                            
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="third_party_card" class="form-label">
+                                            三方绑卡（户）<span class="text-muted">1分/户</span>
+                                        </label>
+                                        <input type="number" class="form-control performance-input" 
+                                               id="third_party_card" name="third_party_card" min="0" value="0">
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="social_security_card" class="form-label">
+                                            社保卡（户）<span class="text-muted">5分/户</span>
+                                        </label>
+                                        <input type="number" class="form-control performance-input" 
+                                               id="social_security_card" name="social_security_card" min="0" value="0">
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="ss_card_upgrade" class="form-label">
+                                            社保卡二代换三代（户）<span class="text-muted">2分/户</span>
+                                        </label>
+                                        <input type="number" class="form-control performance-input" 
+                                               id="ss_card_upgrade" name="ss_card_upgrade" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-4">
+                                        <label for="credit_card" class="form-label">
+                                            信用卡（户）<span class="text-muted">3分/户</span>
+                                        </label>
+                                        <input type="number" class="form-control performance-input" 
+                                               id="credit_card" name="credit_card" min="0" value="0">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-check-circle"></i> 提交业绩
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 积分预览 -->
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header bg-warning text-dark">
+                        <i class="bi bi-calculator"></i> 积分预览
+                    </div>
+                    <div class="card-body text-center">
+                        <h3 class="text-primary">
+                            <span id="calculated_points">0</span>
+                        </h3>
+                        <p class="text-muted">预计当日积分</p>
+                        <hr>
+                        <div class="text-start small">
+                            <p class="mb-1"><strong>积分规则：</strong></p>
+                            <ul class="list-unstyled">
+                                <li>存款：3分/万元</li>
+                                <li>低成本存款：5分/万元</li>
+                                <li>保险：5分/万元</li>
+                                <li>主题活动：20分/场</li>
+                                <li>社保卡：5分/户</li>
+                                <li>其他：1-3分不等</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 填报说明 -->
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <i class="bi bi-info-circle"></i> 填报说明
+                    </div>
+                    <div class="card-body">
+                        <ul class="small list-unstyled">
+                            <li><i class="bi bi-check-circle text-success"></i> 所有数值应为当日新增</li>
+                            <li><i class="bi bi-check-circle text-success"></i> 存款统计口径为行外新资金</li>
+                            <li><i class="bi bi-check-circle text-success"></i> 如无业绩请填写0</li>
+                            <li><i class="bi bi-check-circle text-success"></i> 提交后可查看积分</li>
+                            <li><i class="bi bi-check-circle text-success"></i> 每日只能提交一次</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// 显示当前日期
+document.getElementById('current-date').textContent = new Date().toLocaleDateString('zh-CN');
+</script>
+{% endblock %}

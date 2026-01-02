@@ -1,0 +1,148 @@
+{
+  "EMP002_20260102": {
+    "employee_id": "EMP002",
+    "date": "20260102",
+    "deposit": 15,
+    "low_cost_deposit": 8,
+    "wealth_management": 10,
+    "insurance": 4,
+    "points": 120
+  },
+  "EMP003_20260102": {
+    "employee_id": "EMP003",
+    "date": "20260102",
+    "deposit": 20,
+    "low_cost_deposit": 11,
+    "wealth_management": 12,
+    "insurance": 5,
+    "points": 140
+  },
+  "EMP004_20260102": {
+    "employee_id": "EMP004",
+    "date": "20260102",
+    "deposit": 25,
+    "low_cost_deposit": 14,
+    "wealth_management": 14,
+    "insurance": 6,
+    "points": 160
+  },
+  "EMP005_20260102": {
+    "employee_id": "EMP005",
+    "date": "20260102",
+    "deposit": 30,
+    "low_cost_deposit": 17,
+    "wealth_management": 16,
+    "insurance": 7,
+    "points": 180
+  },
+  "EMP006_20260102": {
+    "employee_id": "EMP006",
+    "date": "20260102",
+    "deposit": 35,
+    "low_cost_deposit": 20,
+    "wealth_management": 18,
+    "insurance": 8,
+    "points": 200
+  },
+  "EMP007_20260102": {
+    "employee_id": "EMP007",
+    "date": "20260102",
+    "deposit": 40,
+    "low_cost_deposit": 23,
+    "wealth_management": 20,
+    "insurance": 9,
+    "points": 220
+  },
+  "EMP009_20260102": {
+    "employee_id": "EMP009",
+    "date": "20260102",
+    "deposit": 45,
+    "low_cost_deposit": 26,
+    "wealth_management": 22,
+    "insurance": 10,
+    "points": 240
+  },
+  "EMP010_20260102": {
+    "employee_id": "EMP010",
+    "date": "20260102",
+    "deposit": 50,
+    "low_cost_deposit": 29,
+    "wealth_management": 24,
+    "insurance": 11,
+    "points": 260
+  },
+  "EMP011_20260102": {
+    "employee_id": "EMP011",
+    "date": "20260102",
+    "deposit": 55,
+    "low_cost_deposit": 32,
+    "wealth_management": 26,
+    "insurance": 12,
+    "points": 280
+  },
+  "EMP019_20260102": {
+    "employee_id": "EMP019",
+    "date": "20260102",
+    "deposit": 15,
+    "low_cost_deposit": 10,
+    "wealth_management": 12,
+    "insurance": 5,
+    "points": 150
+  },
+  "EMP020_20260102": {
+    "employee_id": "EMP020",
+    "date": "20260102",
+    "deposit": 23,
+    "low_cost_deposit": 15,
+    "wealth_management": 15,
+    "insurance": 7,
+    "points": 180
+  },
+  "EMP021_20260102": {
+    "employee_id": "EMP021",
+    "date": "20260102",
+    "deposit": 31,
+    "low_cost_deposit": 20,
+    "wealth_management": 18,
+    "insurance": 9,
+    "points": 210
+  },
+  "EMP022_20260102": {
+    "employee_id": "EMP022",
+    "date": "20260102",
+    "deposit": 39,
+    "low_cost_deposit": 25,
+    "wealth_management": 21,
+    "insurance": 11,
+    "points": 240
+  },
+  "EMP024_20260102": {
+    "employee_id": "EMP024",
+    "date": "20260102",
+    "deposit": 47,
+    "low_cost_deposit": 30,
+    "wealth_management": 24,
+    "insurance": 13,
+    "points": 270
+  },
+  "EMP012_20260102": {
+    "employee_id": "EMP012",
+    "date": "20260102",
+    "deposit": 50,
+    "low_cost_deposit": 30,
+    "wealth_management": 40,
+    "insurance": 20,
+    "points": 500
+  },
+  "EMP001_20260102_15": {
+    "employee_id": "EMP001",
+    "date": "20260102",
+    "deposit": 100,
+    "low_cost_deposit": 50,
+    "wealth_management": 80,
+    "insurance": 30,
+    "phone_call": 20,
+    "wechat": 15,
+    "points": 975
+  }
+}

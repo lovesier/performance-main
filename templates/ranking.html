@@ -1,0 +1,326 @@
+{% extends "base.html" %}
+
+{% block title %}积分排名 - 银行厅堂营销业绩积分管理系统{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="sidebar">
+            <h6><i class="bi bi-list"></i> 功能菜单</h6>
+            <hr>
+            <nav class="nav flex-column">
+                {% if session.get('role') == 'admin' %}
+                <a class="nav-link text-primary" href="{{ url_for('admin_dashboard') }}">
+                    <i class="bi bi-house"></i> 返回管理首页
+                </a>
+                <hr>
+                {% endif %}
+                <a class="nav-link" href="{{ url_for('dashboard') }}">
+                    <i class="bi bi-speedometer2"></i> 仪表盘
+                </a>
+                <a class="nav-link" href="{{ url_for('submit_performance') }}">
+                    <i class="bi bi-pencil-square"></i> 业绩填报
+                </a>
+                <a class="nav-link" href="{{ url_for('personal') }}">
+                    <i class="bi bi-person"></i> 个人中心
+                </a>
+                <a class="nav-link active" href="{{ url_for('ranking') }}">
+                    <i class="bi bi-trophy"></i> 积分排名
+                </a>
+            </nav>
+        </div>
+    </div>
+    
+    <div class="col-md-9">
+        <h4><i class="bi bi-trophy"></i> 积分排名</h4>
+        
+        <!-- 周期切换标签 -->
+        <ul class="nav nav-pills mb-3" id="periodTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <a class="nav-link {% if period_type == 'day' %}active{% endif %}" 
+                   href="{{ url_for('ranking', period='day') }}" 
+                   role="tab" aria-controls="day" aria-selected="{% if period_type == 'day' %}true{% else %}false{% endif %}">
+                    <i class="bi bi-calendar-day"></i> 日榜单
+                </a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link {% if period_type == 'week' %}active{% endif %}" 
+                   href="{{ url_for('ranking', period='week') }}" 
+                   role="tab" aria-controls="week" aria-selected="{% if period_type == 'week' %}true{% else %}false{% endif %}">
+                    <i class="bi bi-calendar-week"></i> 周榜单
+                </a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link {% if period_type == 'month' %}active{% endif %}" 
+                   href="{{ url_for('ranking', period='month') }}" 
+                   role="tab" aria-controls="month" aria-selected="{% if period_type == 'month' %}true{% else %}false{% endif %}">
+                    <i class="bi bi-calendar-month"></i> 月榜单
+                </a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link {% if period_type == 'quarter' %}active{% endif %}" 
+                   href="{{ url_for('ranking', period='quarter') }}" 
+                   role="tab" aria-controls="quarter" aria-selected="{% if period_type == 'quarter' %}true{% else %}false{% endif %}">
+                    <i class="bi bi-calendar"></i> 季度榜单
+                </a>
+            </li>
+        </ul>
+        
+        <hr>
+        
+        <!-- 当前周期显示 -->
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i>
+            <strong>当前显示：</strong>
+            {% if period_type == 'day' %}
+                日榜单（{{ "今日" }}
+            {% elif period_type == 'week' %}
+                周榜单（本周）
+            {% elif period_type == 'month' %}
+                月榜单（本月）
+            {% elif period_type == 'quarter' %}
+                季度榜单（本季度）
+            {% endif %}）
+            <span class="float-end">
+                <small>下一个周期开始时自动清零重新计算</small>
+            </span>
+        </div>
+        
+        <!-- 柜员序列排名 -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <i class="bi bi-person-lines-fill"></i> 柜员序列排名
+                <span class="float-end">
+                    <small>
+                        {% if period_type == 'day' %}今日{% elif period_type == 'week' %}本周{% elif period_type == 'month' %}本月{% elif period_type == 'quarter' %}本季度{% endif %}累计积分
+                    </small>
+                </span>
+            </div>
+            <div class="card-body">
+                {% if personal_ranking.teller %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th width="60">排名</th>
+                                <th>姓名</th>
+                                <th>网点</th>
+                                <th>职位</th>
+                                <th>积分</th>
+                                <th>状态</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for emp in personal_ranking.teller %}
+                            <tr {% if emp.id == session.employee_id %}class="table-primary"{% endif %}>
+                                <td>
+                                    {% if loop.index == 1 %}
+                                        <span class="badge bg-warning text-dark">🏆 1</span>
+                                    {% elif loop.index == 2 %}
+                                        <span class="badge bg-secondary">🥈 2</span>
+                                    {% elif loop.index == 3 %}
+                                        <span class="badge bg-danger">🥉 3</span>
+                                    {% else %}
+                                        <span class="badge bg-light text-dark">{{ loop.index }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <strong>{{ emp.name }}</strong>
+                                    {% if emp.id == session.employee_id %}
+                                        <span class="badge bg-primary ms-1">我</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ emp.branch }}</td>
+                                <td>
+                                    <span class="badge bg-info">{{ emp.position }}</span>
+                                </td>
+                                <td>
+                                    <span class="text-primary fw-bold">{{ emp.points }}</span>
+                                </td>
+                                <td>
+                                    {% if loop.index <= 3 %}
+                                        <span class="badge bg-success">优秀</span>
+                                    {% elif loop.index <= 10 %}
+                                        <span class="badge bg-primary">良好</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">加油</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="bi bi-trophy" style="font-size: 3rem; color: #ccc;"></i>
+                    <p class="text-muted mt-3">暂无柜员序列排名数据</p>
+                    <p class="small text-muted">请等待员工提交业绩后查看</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- 大堂经理和财富经理序列排名 -->
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <i class="bi bi-people-fill"></i> 大堂经理与财富经理序列排名
+                <span class="float-end">
+                    <small>
+                        {% if period_type == 'day' %}今日{% elif period_type == 'week' %}本周{% elif period_type == 'month' %}本月{% elif period_type == 'quarter' %}本季度{% endif %}累计积分
+                    </small>
+                </span>
+            </div>
+            <div class="card-body">
+                {% if personal_ranking.manager %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th width="60">排名</th>
+                                <th>姓名</th>
+                                <th>网点</th>
+                                <th>职位</th>
+                                <th>积分</th>
+                                <th>状态</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for emp in personal_ranking.manager %}
+                            <tr {% if emp.id == session.employee_id %}class="table-primary"{% endif %}>
+                                <td>
+                                    {% if loop.index == 1 %}
+                                        <span class="badge bg-warning text-dark">🏆 1</span>
+                                    {% elif loop.index == 2 %}
+                                        <span class="badge bg-secondary">🥈 2</span>
+                                    {% elif loop.index == 3 %}
+                                        <span class="badge bg-danger">🥉 3</span>
+                                    {% else %}
+                                        <span class="badge bg-light text-dark">{{ loop.index }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <strong>{{ emp.name }}</strong>
+                                    {% if emp.id == session.employee_id %}
+                                        <span class="badge bg-primary ms-1">我</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ emp.branch }}</td>
+                                <td>
+                                    {% if emp.position == '大堂经理' %}
+                                        <span class="badge bg-warning text-dark">{{ emp.position }}</span>
+                                    {% else %}
+                                        <span class="badge bg-success">{{ emp.position }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="text-primary fw-bold">{{ emp.points }}</span>
+                                </td>
+                                <td>
+                                    {% if loop.index <= 3 %}
+                                        <span class="badge bg-success">优秀</span>
+                                    {% elif loop.index <= 10 %}
+                                        <span class="badge bg-primary">良好</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">加油</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="bi bi-trophy" style="font-size: 3rem; color: #ccc;"></i>
+                    <p class="text-muted mt-3">暂无大堂经理与财富经理序列排名数据</p>
+                    <p class="small text-muted">请等待员工提交业绩后查看</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- 网点排名 -->
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-building"></i> 网点排名
+            </div>
+            <div class="card-body">
+                {% if branch_ranking %}
+                <div class="row">
+                    {% for branch in branch_ranking %}
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <div class="card border {% if loop.index == 1 %}border-warning{% elif loop.index == 2 %}border-secondary{% elif loop.index == 3 %}border-danger{% endif %}">
+                            <div class="card-body text-center">
+                                <div class="mb-2">
+                                    {% if loop.index == 1 %}
+                                        <span class="badge bg-warning text-dark">🏆 第1名</span>
+                                    {% elif loop.index == 2 %}
+                                        <span class="badge bg-secondary">🥈 第2名</span>
+                                    {% elif loop.index == 3 %}
+                                        <span class="badge bg-danger">🥉 第3名</span>
+                                    {% else %}
+                                        <span class="badge bg-light text-dark">第{{ loop.index }}名</span>
+                                    {% endif %}
+                                </div>
+                                <h5 class="card-title">{{ branch.branch }}</h5>
+                                <p class="card-text">
+                                    <span class="text-primary fw-bold" style="font-size: 1.5rem;">{{ branch.points }}</span>
+                                    <br>
+                                    <small class="text-muted">总积分</small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="bi bi-building" style="font-size: 3rem; color: #ccc;"></i>
+                    <p class="text-muted mt-3">暂无网点排名数据</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- 积分规则说明 -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <i class="bi bi-info-circle"></i> 积分规则说明
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6 class="text-primary">重点指标类</h6>
+                        <ul class="small list-unstyled">
+                            <li>存款：3分/万元</li>
+                            <li>低成本存款：5分/万元</li>
+                            <li>理财：3分/万元</li>
+                            <li>保险：5分/万元</li>
+                            <li>贵金属：3分/万元</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="text-success">营销过程类</h6>
+                        <ul class="small list-unstyled">
+                            <li>电访：1分/户</li>
+                            <li>企业微信：1分/户</li>
+                            <li>微沙龙：3分/场</li>
+                            <li>主题活动：20分/场</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="text-warning">粘性指标类</h6>
+                        <ul class="small list-unstyled">
+                            <li>三方绑卡：1分/户</li>
+                            <li>社保卡：5分/户</li>
+                            <li>社保卡升级：2分/户</li>
+                            <li>信用卡：3分/户</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
